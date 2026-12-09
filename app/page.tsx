@@ -1,7 +1,7 @@
 'use client';
 import {useEffect,useState} from 'react';
 import {supabase} from '@/lib/supabase';
-import {Egg,ArrowUpRight,Truck,MapPin,Clock3,ShoppingBasket,Phone,Store,History,MoveRight,Navigation} from 'lucide-react';
+import {Egg,ArrowUpRight,Truck,MapPin,Clock3,ShoppingBasket,Phone,Store,History,Navigation} from 'lucide-react';
 type Product={id:string;name:string;price_tray:number|null;price_half:number|null;available:boolean;image_url:string|null};
 const SHOP={lat:6.524426,lng:101.157576};
 export default function Home(){
