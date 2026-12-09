@@ -78,3 +78,12 @@ for each row execute procedure public.guard_profile_role();
 -- Direct order/item inserts are disabled; use place_order() to prevent forged prices.
 drop policy if exists "orders customer create" on public.orders;
 drop policy if exists "items customer create" on public.order_items;
+
+-- Explicit table privileges used together with RLS policies.
+grant select on public.products, public.price_history to anon, authenticated;
+grant select,insert,update on public.profiles to authenticated;
+grant select,update on public.orders to authenticated;
+grant select on public.order_items to authenticated;
+grant select,insert on public.messages to authenticated;
+grant update on public.products to authenticated;
+grant select,insert on public.price_history to authenticated;
