@@ -17,8 +17,8 @@ export default function Home(){
    setLoading(false);
  }
  return <><header className="top"><div className="wrap"><div className="brand">🥚 ร้านไข่ไก่อิรชาด</div><div>ราคาประจำวัน • สั่งซื้อออนไลน์</div></div></header>
- <main className="wrap"><div className="row space"><div><h2>ราคาวันนี้</h2><div className="muted">{date}</div></div><a className="btn secondary" href="/auth">เข้าสู่ระบบ / สมัครสมาชิก</a></div>
- <p className="muted">ราคาอัปเดตจากระบบร้านค้าโดยตรง</p>
+ <main className="wrap"><div className="row space"><div><h2>ราคาวันนี้</h2><div className="muted">{date}</div></div><div className="row"><a className="btn secondary" href="/auth">เข้าสู่ระบบ / สมัครสมาชิก</a><a className="btn" href="/order">สั่งซื้อไข่</a><a className="btn secondary" href="/account">ประวัติคำสั่งซื้อ</a></div></div>
+ <p className="muted">ราคาอัปเดตจากระบบร้านค้าโดยตรง • ลูกค้าสามารถตรวจสอบราคาและสั่งซื้อได้ทุกวันก่อน 15:00 น.</p>
  {error&&<div className="notice">{error}</div>}
  {loading?<p>กำลังโหลดราคา...</p>:<div className="grid">{products.map(p=><article className="card" key={p.id}><div className="row space"><h3>{p.name}</h3><span className="pill">{p.available?'มีสินค้า':'สินค้าหมด'}</span></div><div className="muted">1 แผง</div><div className="price">{p.price_tray==null?'ยังไม่กำหนด':p.price_tray.toLocaleString('th-TH')+' บาท'}</div><hr/><div className="muted">ครึ่งแผง</div><div className="price">{p.price_half==null?'ยังไม่กำหนด':p.price_half.toLocaleString('th-TH')+' บาท'}</div></article>)}</div>}
  <section className="card" style={{marginTop:18}}><h3>ข้อมูลร้านค้า</h3><p>ร้านไข่ไก่อิรชาด</p><p>บ้านลูรงค์ติดกับสุเหร่า ม.6 ต.บาโงยซิแน อ.ยะหา จ.ยะลา</p><p>โทร. 098-088-9657</p><a className="btn secondary" href="https://www.google.com/maps/search/?api=1&query=ร้านไข่ไก่อิรชาด+บ้านลูรงค์+บาโงยซิแน+ยะลา" target="_blank">เปิดแผนที่ร้าน</a></section>
