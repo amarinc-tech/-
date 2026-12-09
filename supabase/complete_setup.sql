@@ -3,10 +3,10 @@
 create or replace function public.handle_new_user()
 returns trigger language plpgsql security definer set search_path=public as $$
 begin
- insert into public.profiles(id,full_name,nickname,gender,phone,facebook_id,line_id,address,note,role)
+ insert into public.profiles(id,full_name,nickname,gender,phone,facebook_id,line_id,address,map_lat,map_lng,note,role)
  values(new.id,coalesce(new.raw_user_meta_data->>'full_name',''),new.raw_user_meta_data->>'nickname',
  new.raw_user_meta_data->>'gender',new.raw_user_meta_data->>'phone',new.raw_user_meta_data->>'facebook_id',
- new.raw_user_meta_data->>'line_id',new.raw_user_meta_data->>'address',new.raw_user_meta_data->>'note','customer')
+ new.raw_user_meta_data->>'line_id',new.raw_user_meta_data->>'address',nullif(new.raw_user_meta_data->>'map_lat','')::double precision,nullif(new.raw_user_meta_data->>'map_lng','')::double precision,new.raw_user_meta_data->>'note','customer')
  on conflict(id) do nothing;
  return new;
 end; $$;
