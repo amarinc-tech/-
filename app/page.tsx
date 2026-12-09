@@ -14,7 +14,7 @@ export default function Home(){
  async function load(){
    setDate(new Intl.DateTimeFormat('th-TH',{dateStyle:'full',timeZone:'Asia/Bangkok'}).format(new Date()));
    const {data,error}=await supabase.from('products').select('*').order('sort_order');
-   if(error)setError('ยังไม่ได้เชื่อมต่อฐานข้อมูล กรุณาตั้งค่า Supabase ตามคู่มือ');
+   if(error)setError('เชื่อมต่อ Supabase ไม่สำเร็จ: '+error.message+' (รหัส '+error.code+')');
    else {setProducts(data||[]); const h=await supabase.from('price_history').select('id,product_id,price_tray,price_half,recorded_at').order('recorded_at',{ascending:false}).limit(20); if(!h.error)setHistory(h.data||[]);}
    setLoading(false);
  }
