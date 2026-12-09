@@ -64,6 +64,13 @@ insert into public.products(name,sort_order) values
  ('ไข่ไก่เบอร์ 0',0),('ไข่ไก่เบอร์ 1',1),('ไข่ไก่เบอร์ 2',2),('ไข่ไก่เบอร์ 3',3),
  ('ไข่ไก่เบอร์ 4',4),('ไข่ไก่เบอร์ 5',5),('ไข่ไก่เปลือกบาง',6)
 on conflict(name) do nothing;
+
+-- Initial prices supplied by the shop owner (Thai baht).
+update public.products set price_tray=152, price_half=78 where name='ไข่ไก่เบอร์ 1';
+update public.products set price_tray=133, price_half=69 where name='ไข่ไก่เบอร์ 2';
+update public.products set price_tray=126, price_half=65 where name='ไข่ไก่เบอร์ 3';
+update public.products set price_tray=119, price_half=62 where name='ไข่ไก่เบอร์ 4';
+-- Leave sizes 0, 5 and thin-shell egg unpriced until the shop owner sets them.
 -- หลังสมัครบัญชีเจ้าของร้านแล้ว ให้รันคำสั่งนี้ใน SQL Editor โดยแทนที่ UUID ด้วย user id ของเจ้าของร้าน
 -- update public.profiles set role='admin' where id='YOUR_AUTH_USER_UUID';
 -- ต้องสร้าง trigger สำหรับเพิ่ม profiles เมื่อสมัครสมาชิก หรือเพิ่ม profile ผ่าน server-side function ที่เชื่อถือได้
