@@ -59,6 +59,11 @@ end; $$;
 revoke all on function public.place_order(jsonb,text,double precision,double precision,text) from public;
 grant execute on function public.place_order(jsonb,text,double precision,double precision,text) to authenticated;
 
+-- Backfill profiles for accounts that existed before the signup trigger.
+insert into public.profiles(id,full_name,role)
+select id,coalesce(raw_user_meta_data->>'full_name',''),'customer' from auth.users
+on conflict(id) do nothing;
+
 -- Tighten profile inserts and prevent customers from changing their own role.
 drop policy if exists "profile insert self" on public.profiles;
 create policy "profile insert customer self" on public.profiles for insert
@@ -74,6 +79,14 @@ end; $$;
 drop trigger if exists guard_profile_role_trigger on public.profiles;
 create trigger guard_profile_role_trigger before update on public.profiles
 for each row execute procedure public.guard_profile_role();
+
+-- Remove the legacy message insert policy; it allowed messaging unrelated orders.
+drop policy if exists "messages signed in create" on public.messages;
+drop policy if exists "messages participant create" on public.messages;
+create policy "messages participant create" on public.messages for insert
+with check (sender_id=auth.uid() and exists(
+ select 1 from public.orders o where o.id=order_id and (o.customer_id=auth.uid() or public.is_admin())
+));
 
 -- Direct order/item inserts are disabled; use place_order() to prevent forged prices.
 drop policy if exists "orders customer create" on public.orders;
