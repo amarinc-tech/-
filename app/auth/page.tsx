@@ -21,7 +21,7 @@ export default function Auth(){
  async function submit(){setBusy(true);setMsg('');try{
  const identifier=form.email.trim();
  const isPhone=!identifier.includes('@')&&/^[0-9+()\\s-]{9,20}$/.test(identifier);
- const normalizedPhone=isPhone?(identifier.startsWith('+')?identifier:identifier.startsWith('0')?'+66'+identifier.slice(1):'+66'+identifier):'';
+ const digits=identifier.replace(/\\D/g,'');\n const normalizedPhone=isPhone?(identifier.trim().startsWith('+')?'+'+digits:digits.startsWith('0')?'+66'+digits.slice(1):'+66'+digits):'';
  if(!identifier||!form.password){setMsg('กรุณากรอกอีเมลหรือเบอร์โทรศัพท์ และรหัสผ่าน');return}
  if(!isPhone&&!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(identifier)){setMsg('กรุณากรอกอีเมลให้ถูกต้อง หรือกรอกเบอร์โทรศัพท์');return}
  if(isPhone&&normalizedPhone.length<11){setMsg('กรุณากรอกเบอร์โทรศัพท์ให้ถูกต้อง');return}
