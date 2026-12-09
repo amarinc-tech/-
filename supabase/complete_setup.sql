@@ -80,6 +80,15 @@ drop trigger if exists guard_profile_role_trigger on public.profiles;
 create trigger guard_profile_role_trigger before update on public.profiles
 for each row execute procedure public.guard_profile_role();
 
+-- Let each customer read every message in their own order, including shop replies.
+-- Admins can read messages for all orders.
+drop policy if exists "messages participant read" on public.messages;
+create policy "messages participant read" on public.messages for select
+using (exists (
+ select 1 from public.orders o
+ where o.id=order_id and (o.customer_id=auth.uid() or public.is_admin())
+));
+
 -- Remove the legacy message insert policy; it allowed messaging unrelated orders.
 drop policy if exists "messages signed in create" on public.messages;
 drop policy if exists "messages participant create" on public.messages;
