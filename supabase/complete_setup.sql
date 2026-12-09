@@ -59,6 +59,13 @@ end; $$;
 revoke all on function public.place_order(jsonb,text,double precision,double precision,text) from public;
 grant execute on function public.place_order(jsonb,text,double precision,double precision,text) to authenticated;
 
+-- Set initial shop prices supplied by the owner (Thai baht).
+update public.products set price_tray=152, price_half=78 where name='ไข่ไก่เบอร์ 1';
+update public.products set price_tray=133, price_half=69 where name='ไข่ไก่เบอร์ 2';
+update public.products set price_tray=126, price_half=65 where name='ไข่ไก่เบอร์ 3';
+update public.products set price_tray=119, price_half=62 where name='ไข่ไก่เบอร์ 4';
+-- Sizes 0, 5 and thin-shell egg remain NULL (not priced).
+
 -- Backfill profiles for accounts that existed before the signup trigger.
 insert into public.profiles(id,full_name,role)
 select id,coalesce(raw_user_meta_data->>'full_name',''),'customer' from auth.users
