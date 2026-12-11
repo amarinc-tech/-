@@ -32,8 +32,9 @@ export default function Auth(){
   if(!form.province_id||!form.amphure_id||!form.tambon_id){setMsg('กรุณาเลือกจังหวัด อำเภอ/เขต และตำบล/แขวงให้ครบ');return}
   if(form.map_lat===null||form.map_lng===null){setMsg('กรุณาปักหมุดตำแหน่งจัดส่งบนแผนที่');return}
   const fullAddress=[form.address,form.tambon_name,form.amphure_name,form.province_name].filter(Boolean).join(' ');
-  const options={emailRedirectTo:'https://irchad-egg-shop-amarinc-7495.vercel.app/auth',data:{full_name:form.full_name,nickname:form.nickname,gender:form.gender,phone:form.phone||normalizedPhone,facebook_id:form.facebook_id,line_id:form.line_id,address:fullAddress,province:form.province_name,district:form.amphure_name,subdistrict:form.tambon_name,map_lat:form.map_lat,map_lng:form.map_lng,note:form.note}};
-  const {data,error}=await supabase.auth.signUp(isPhone?{phone:normalizedPhone,password:form.password,options}:{email:identifier,password:form.password,options});
+  const accountEmail=isPhone?`phone-${normalizedPhone.replace(/\\D/g,'')}@ddekumkxlylxpqhgjktw.supabase.co`:identifier;
+  const options={emailRedirectTo:'https://irchad-egg-shop-amarinc-7495.vercel.app/auth',data:{full_name:form.full_name,nickname:form.nickname,gender:form.gender,phone:form.phone||normalizedPhone,phone_login:isPhone,facebook_id:form.facebook_id,line_id:form.line_id,address:fullAddress,province:form.province_name,district:form.amphure_name,subdistrict:form.tambon_name,map_lat:form.map_lat,map_lng:form.map_lng,note:form.note}};
+  const {data,error}=await supabase.auth.signUp({email:accountEmail,password:form.password,options});
   if(error)throw error;
   if(data.session && data.user){
    const profileData={id:data.user.id,full_name:form.full_name,nickname:form.nickname,gender:form.gender,phone:form.phone||normalizedPhone,facebook_id:form.facebook_id,line_id:form.line_id,address:fullAddress,map_lat:form.map_lat,map_lng:form.map_lng,note:form.note};
@@ -41,11 +42,11 @@ export default function Auth(){
    if(profileError) console.error('profile save:',profileError.message);
   }
   if(remember){const {email,password,...safe}=form;localStorage.setItem(STORAGE_KEY,JSON.stringify({...safe,address:form.address}))}else localStorage.removeItem(STORAGE_KEY);
-  if(isPhone&&!data.session){setMsg('ยังสมัครด้วยเบอร์โทรศัพท์แบบไม่ใช้ SMS ไม่สำเร็จ กรุณาให้ผู้ดูแลปิด Enable phone confirmations ใน Supabase แล้วลองใหม่');return}
   if(data.session){setMsg('สมัครสมาชิกสำเร็จ กำลังเข้าสู่หน้าร้าน...');router.replace('/');router.refresh();}
-  else setMsg(isPhone?'สมัครแล้วแต่ยังเข้าสู่ระบบไม่ได้ กรุณาตรวจสอบว่า Supabase ปิด Enable phone confirmations แล้ว':'สมัครแล้ว แต่ยังไม่มีเซสชันเข้าสู่ระบบ กรุณาตรวจสอบการตั้งค่า Confirm email ใน Supabase');
+  else setMsg('สมัครแล้ว แต่ยังไม่มีเซสชันเข้าสู่ระบบ กรุณาให้ผู้ดูแลปิด Confirm email ใน Supabase แล้วสมัครอีกครั้ง');
  }else{
-  const {error}=await supabase.auth.signInWithPassword(isPhone?{phone:normalizedPhone,password:form.password}:{email:identifier,password:form.password});
+  const accountEmail=isPhone?`phone-${normalizedPhone.replace(/\\D/g,'')}@ddekumkxlylxpqhgjktw.supabase.co`:identifier;
+  const {error}=await supabase.auth.signInWithPassword({email:accountEmail,password:form.password});
   if(error)throw error;router.push('/');router.refresh()
  }
  }catch(e){setMsg(e instanceof Error?e.message:'เกิดข้อผิดพลาด กรุณาลองใหม่')}finally{setBusy(false)}}
