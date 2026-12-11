@@ -1,7 +1,8 @@
 -- Add payment selection and a trusted order-placement RPC.
 alter table public.orders
   add column if not exists payment_method text not null default 'cod',
-  add column if not exists payment_status text not null default 'pending';
+  add column if not exists payment_status text not null default 'pending',
+  add column if not exists payment_proof_path text;
 
 do $$ begin
   alter table public.orders add constraint orders_payment_method_check
@@ -19,7 +20,8 @@ create or replace function public.place_order(
   p_delivery_lat double precision,
   p_delivery_lng double precision,
   p_note text default null,
-  p_payment_method text default 'cod'
+  p_payment_method text default 'cod',
+  p_payment_proof_path text default null
 ) returns uuid
 language plpgsql
 security definer
@@ -37,11 +39,13 @@ declare
 begin
   if v_user is null then raise exception 'กรุณาเข้าสู่ระบบก่อนสั่งซื้อ'; end if;
   if p_payment_method not in ('promptpay','cod') then raise exception 'วิธีชำระเงินไม่ถูกต้อง'; end if;
+  if p_payment_method='promptpay' and (p_payment_proof_path is null or split_part(p_payment_proof_path,'/',1)<>v_user::text) then raise exception 'กรุณาแนบหลักฐานการโอนเงิน'; end if;
+  if p_payment_method='cod' then p_payment_proof_path := null; end if;
   if p_delivery_lat is null or p_delivery_lng is null then raise exception 'กรุณาระบุตำแหน่งจัดส่ง'; end if;
   if jsonb_typeof(p_items) <> 'array' or jsonb_array_length(p_items)=0 then raise exception 'กรุณาเลือกสินค้า'; end if;
 
-  insert into public.orders(customer_id,delivery_address,delivery_lat,delivery_lng,note,total,payment_method,payment_status)
-  values(v_user,p_delivery_address,p_delivery_lat,p_delivery_lng,p_note,0,p_payment_method,'pending')
+  insert into public.orders(customer_id,delivery_address,delivery_lat,delivery_lng,note,total,payment_method,payment_status,payment_proof_path)
+  values(v_user,p_delivery_address,p_delivery_lat,p_delivery_lng,p_note,0,p_payment_method,'pending',p_payment_proof_path)
   returning id into v_order;
 
   for v_item in select * from jsonb_array_elements(p_items) loop
@@ -62,5 +66,17 @@ begin
 end;
 $$;
 
-revoke all on function public.place_order(jsonb,text,double precision,double precision,text,text) from public;
-grant execute on function public.place_order(jsonb,text,double precision,double precision,text,text) to authenticated;
+revoke all on function public.place_order(jsonb,text,double precision,double precision,text,text,text) from public;
+grant execute on function public.place_order(jsonb,text,double precision,double precision,text,text,text) to authenticated;
+
+-- Private bucket for customer payment proofs.
+insert into storage.buckets(id,name,public,file_size_limit,allowed_mime_types)
+values('payment-proofs','payment-proofs',false,8388608,array['image/jpeg','image/png','image/webp','application/pdf'])
+on conflict(id) do update set public=false,file_size_limit=8388608,allowed_mime_types=excluded.allowed_mime_types;
+
+drop policy if exists "Customers upload own payment proofs" on storage.objects;
+create policy "Customers upload own payment proofs" on storage.objects for insert to authenticated
+with check(bucket_id='payment-proofs' and (storage.foldername(name))[1]=auth.uid()::text);
+drop policy if exists "Customers read own payment proofs" on storage.objects;
+create policy "Customers read own payment proofs" on storage.objects for select to authenticated
+using(bucket_id='payment-proofs' and ((storage.foldername(name))[1]=auth.uid()::text or exists(select 1 from public.profiles where id=auth.uid() and role='admin')));
