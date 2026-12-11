@@ -38,7 +38,6 @@ begin
   if v_user is null then raise exception 'กรุณาเข้าสู่ระบบก่อนสั่งซื้อ'; end if;
   if p_payment_method not in ('promptpay','cod') then raise exception 'วิธีชำระเงินไม่ถูกต้อง'; end if;
   if p_delivery_lat is null or p_delivery_lng is null then raise exception 'กรุณาระบุตำแหน่งจัดส่ง'; end if;
-  if (now() at time zone 'Asia/Bangkok')::time >= time '15:00' then raise exception 'ร้านปิดรับออเดอร์เวลา 15:00 น.'; end if;
   if jsonb_typeof(p_items) <> 'array' or jsonb_array_length(p_items)=0 then raise exception 'กรุณาเลือกสินค้า'; end if;
 
   insert into public.orders(customer_id,delivery_address,delivery_lat,delivery_lng,note,total,payment_method,payment_status)
