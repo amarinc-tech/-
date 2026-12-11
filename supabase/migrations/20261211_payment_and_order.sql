@@ -14,6 +14,8 @@ do $$ begin
     check (payment_status in ('pending','paid','failed','refunded'));
 exception when duplicate_object then null; end $$;
 
+drop function if exists public.place_order(jsonb,text,double precision,double precision,text,text);
+
 create or replace function public.place_order(
   p_items jsonb,
   p_delivery_address text,
