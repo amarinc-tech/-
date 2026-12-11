@@ -1,0 +1,14 @@
+{
+  "id": "/",
+  "name": "ร้านไข่ไก่อิรชาด",
+  "short_name": "ร้านไข่ไก่",
+  "description": "เลือกซื้อไข่ไก่และติดตามคำสั่งซื้อ",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f8f8f2",
+  "theme_color": "#236b4f",
+  "icons": [
+    {"src": "/icons/customer.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable"}
+  ]
+}
