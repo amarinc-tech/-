@@ -32,7 +32,7 @@ export default function Auth(){
   if(!form.province_id||!form.amphure_id||!form.tambon_id){setMsg('กรุณาเลือกจังหวัด อำเภอ/เขต และตำบล/แขวงให้ครบ');return}
   if(form.map_lat===null||form.map_lng===null){setMsg('กรุณาปักหมุดตำแหน่งจัดส่งบนแผนที่');return}
   const fullAddress=[form.address,form.tambon_name,form.amphure_name,form.province_name].filter(Boolean).join(' ');
-  const accountEmail=isPhone?`phone-${normalizedPhone.replace(/\\D/g,'')}@ddekumkxlylxpqhgjktw.supabase.co`:identifier;
+  const accountEmail=isPhone?`phone-${normalizedPhone.replace(/\D/g,'')}@ddekumkxlylxpqhgjktw.supabase.co`:identifier;
   const options={emailRedirectTo:'https://irchad-egg-shop-amarinc-7495.vercel.app/auth',data:{full_name:form.full_name,nickname:form.nickname,gender:form.gender,phone:form.phone||normalizedPhone,phone_login:isPhone,facebook_id:form.facebook_id,line_id:form.line_id,address:fullAddress,province:form.province_name,district:form.amphure_name,subdistrict:form.tambon_name,map_lat:form.map_lat,map_lng:form.map_lng,note:form.note}};
   const {data,error}=await supabase.auth.signUp({email:accountEmail,password:form.password,options});
   if(error)throw error;
@@ -45,7 +45,7 @@ export default function Auth(){
   if(data.session){setMsg('สมัครสมาชิกสำเร็จ กำลังเข้าสู่หน้าร้าน...');router.replace('/');router.refresh();}
   else setMsg('สมัครแล้ว แต่ยังไม่มีเซสชันเข้าสู่ระบบ กรุณาให้ผู้ดูแลปิด Confirm email ใน Supabase แล้วสมัครอีกครั้ง');
  }else{
-  const accountEmail=isPhone?`phone-${normalizedPhone.replace(/\\D/g,'')}@ddekumkxlylxpqhgjktw.supabase.co`:identifier;
+  const accountEmail=isPhone?`phone-${normalizedPhone.replace(/\D/g,'')}@ddekumkxlylxpqhgjktw.supabase.co`:identifier;
   const {error}=await supabase.auth.signInWithPassword({email:accountEmail,password:form.password});
   if(error)throw error;router.push('/');router.refresh()
  }
