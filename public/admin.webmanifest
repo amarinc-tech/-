@@ -1,0 +1,14 @@
+{
+  "id": "/admin",
+  "name": "แอดมิน ร้านไข่ไก่อิรชาด",
+  "short_name": "แอดมินไข่ไก่",
+  "description": "จัดการร้านค้าและคำสั่งซื้อ",
+  "start_url": "/admin",
+  "scope": "/admin",
+  "display": "standalone",
+  "background_color": "#f8f8f2",
+  "theme_color": "#174d3a",
+  "icons": [
+    {"src": "/icons/admin.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable"}
+  ]
+}
