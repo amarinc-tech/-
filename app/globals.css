@@ -636,3 +636,109 @@ header.top .account-mini-label small{font-size:10px!important;color:#668071!impo
   header.top .top-inner:has(.customer-welcome)>a.brand small{font-size:9px!important}
   header.top .account-mini-label b{max-width:150px!important;font-size:10px!important}
 }
+
+
+/* Definitive signed-in header balance: brand gets a full row, account sits below at right */
+header.top .top-inner:has(>.customer-welcome){
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) auto!important;
+  align-items:center!important;
+  column-gap:24px!important;
+}
+header.top .top-inner:has(>.customer-welcome)>a.brand{
+  min-width:0!important;
+  flex:initial!important;
+}
+header.top .top-inner:has(>.customer-welcome)>.customer-welcome{
+  min-width:0!important;
+  flex:initial!important;
+  justify-self:end!important;
+  margin:0!important;
+}
+header.top .account-mini-label b{max-width:190px!important}
+@media screen and (max-width:600px){
+  header.top .top-inner:has(>.customer-welcome){
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    grid-template-rows:auto auto!important;
+    row-gap:12px!important;
+    align-items:stretch!important;
+    justify-content:stretch!important;
+    padding:14px 18px 15px!important;
+    min-height:0!important;
+  }
+  header.top .top-inner:has(>.customer-welcome)>a.brand{
+    grid-column:1!important;
+    grid-row:1!important;
+    display:flex!important;
+    flex-direction:row!important;
+    align-items:center!important;
+    justify-content:flex-start!important;
+    width:100%!important;
+    min-width:0!important;
+    max-width:none!important;
+    gap:12px!important;
+    margin:0!important;
+  }
+  header.top .top-inner:has(>.customer-welcome)>a.brand .brand-icon{
+    flex:0 0 46px!important;
+    width:46px!important;
+    height:46px!important;
+  }
+  header.top .top-inner:has(>.customer-welcome)>a.brand>span:last-child{
+    display:block!important;
+    flex:1 1 auto!important;
+    width:auto!important;
+    min-width:0!important;
+    max-width:none!important;
+    overflow:visible!important;
+    text-overflow:clip!important;
+    white-space:normal!important;
+    word-break:keep-all!important;
+    overflow-wrap:normal!important;
+    font-size:19px!important;
+    line-height:1.3!important;
+  }
+  header.top .top-inner:has(>.customer-welcome)>a.brand small{
+    display:block!important;
+    max-width:none!important;
+    overflow:visible!important;
+    text-overflow:clip!important;
+    white-space:normal!important;
+    word-break:keep-all!important;
+    font-size:11px!important;
+    line-height:1.4!important;
+    margin-top:4px!important;
+  }
+  header.top .top-inner:has(>.customer-welcome)>.customer-welcome{
+    grid-column:1!important;
+    grid-row:2!important;
+    justify-self:end!important;
+    display:flex!important;
+    flex-direction:row!important;
+    align-items:center!important;
+    justify-content:flex-end!important;
+    width:auto!important;
+    max-width:100%!important;
+    margin:0!important;
+  }
+  header.top .top-inner:has(>.customer-welcome)>.customer-welcome>a.account-mini{
+    display:inline-flex!important;
+    flex:0 0 auto!important;
+    width:auto!important;
+    max-width:100%!important;
+    min-height:42px!important;
+    padding:7px 14px!important;
+    border-radius:14px!important;
+    gap:8px!important;
+  }
+  header.top .account-mini-label b{max-width:210px!important;font-size:12px!important}
+  header.top .account-mini-label small{font-size:10px!important}
+}
+@media screen and (max-width:370px){
+  header.top .top-inner:has(>.customer-welcome){padding:12px 13px 13px!important;row-gap:10px!important}
+  header.top .top-inner:has(>.customer-welcome)>a.brand .brand-icon{flex-basis:42px!important;width:42px!important;height:42px!important}
+  header.top .top-inner:has(>.customer-welcome)>a.brand>span:last-child{font-size:17px!important}
+  header.top .top-inner:has(>.customer-welcome)>a.brand small{font-size:10px!important}
+  header.top .account-mini-label b{max-width:175px!important;font-size:11px!important}
+}
