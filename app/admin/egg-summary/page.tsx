@@ -12,12 +12,19 @@ export default function EggSummary(){
  const [items,setItems]=useState<Array<Item & {product_name:string}>>([]);
  const [busy,setBusy]=useState(false);
  useEffect(()=>{(async()=>{const {data:{user}}=await supabase.auth.getUser();if(!user){setMessage('กรุณาเข้าสู่ระบบก่อน');return}const {data:profile,error}=await supabase.from('profiles').select('role').eq('id',user.id).maybeSingle();if(error){setMessage(error.message);return}if(profile?.role!=='admin'){setMessage('บัญชีนี้ไม่มีสิทธิ์ผู้ดูแลระบบ');return}setAllowed(true);await refresh();setMessage('')})()},[]);
+ useEffect(()=>{if(!allowed)return;
+  const reload=()=>{if(document.visibilityState==='visible')void refresh()};
+  const channel=supabase.channel('egg-summary-live').on('postgres_changes',{event:'*',schema:'public',table:'orders'},reload).on('postgres_changes',{event:'*',schema:'public',table:'order_items'},reload).subscribe();
+  window.addEventListener('focus',reload);document.addEventListener('visibilitychange',reload);
+  const timer=window.setInterval(reload,30000);
+  return ()=>{window.clearInterval(timer);window.removeEventListener('focus',reload);document.removeEventListener('visibilitychange',reload);void supabase.removeChannel(channel)};
+ },[allowed]);
  async function refresh(){
   setBusy(true);
   const {data:orderRows,error:orderError}=await supabase.from('orders').select('id,customer_id,status').neq('status','cancelled').order('created_at',{ascending:false});
   if(orderError){setMessage('โหลดคำสั่งซื้อไม่สำเร็จ: '+orderError.message);setBusy(false);return}
   const rows=(orderRows||[]) as Order[];setOrdersCount(rows.length);
-  if(!rows.length){setItems([]);setBusy(false);return}
+  if(!rows.length){setItems([]);setMessage('');setBusy(false);return}
   const {data:itemRows,error:itemError}=await supabase.from('order_items').select('order_id,product_id,pack_type,quantity').in('order_id',rows.map(o=>o.id));
   if(itemError){setItems([]);setMessage('โหลดรายการสินค้าไม่สำเร็จ: '+itemError.message+' (ตรวจสอบตาราง order_items)');setBusy(false);return}
   const raw=(itemRows||[]) as Item[];const productIds=[...new Set(raw.map(x=>x.product_id).filter(Boolean))];
