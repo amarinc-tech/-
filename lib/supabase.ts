@@ -10,7 +10,6 @@ export const supabase = createClient(supabaseUrl, supabaseAnonKey, {
     persistSession: true,
     autoRefreshToken: true,
     detectSessionInUrl: true,
-    storageKey: 'irchad-egg-shop-auth-v1',
     storage: typeof window !== 'undefined' ? window.localStorage : undefined,
   },
 });
