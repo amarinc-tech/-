@@ -277,3 +277,135 @@ header.top .account-mini:hover{background:#fff;transform:translateY(-1px)}
  header.top .brand small{font-size:9px!important}
  header.top .customer-welcome>a.account-mini{padding:6px 8px!important;font-size:10px!important}
 }
+
+
+/* Premium shop banner: strong green identity, clean one-line mobile layout */
+header.top{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse at 88% 12%,#65a77b55 0,transparent 34%),
+    radial-gradient(ellipse at 8% 100%,#0c332a88 0,transparent 42%),
+    linear-gradient(115deg,#103f30 0%,#185b40 54%,#26724d 100%) !important;
+  border-bottom:3px solid #d4ad59;
+  box-shadow:0 9px 28px #123f2e24;
+}
+header.top:before,header.top:after{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  border:1px solid #ffffff16;
+  border-radius:50%;
+  pointer-events:none;
+}
+header.top:before{width:220px;height:220px;right:-72px;top:-142px}
+header.top:after{width:150px;height:150px;right:42px;bottom:-125px}
+header.top .brand{position:relative;z-index:1;min-width:0}
+header.top .brand-icon{
+  flex:0 0 48px;
+  background:linear-gradient(145deg,#ffffff30,#ffffff12);
+  border:1px solid #ffffff35;
+  box-shadow:0 7px 20px #092e222e,inset 0 1px #ffffff35;
+}
+header.top .brand>span:last-child{color:#fff}
+header.top .brand small{color:#e2f0e5}
+header.top .header-btn{
+  border:1px solid #ffffffa8;
+  box-shadow:0 5px 16px #092e2225;
+}
+@media screen and (max-width:600px){
+  header.top{padding:14px 0 15px!important}
+  header.top .top-inner,
+  header.top .top-inner:has(.customer-welcome){
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr) auto!important;
+    align-items:center!important;
+    justify-content:stretch!important;
+    gap:8px!important;
+    padding:0 14px!important;
+  }
+  header.top .top-inner>a.brand{
+    display:flex!important;
+    flex-direction:row!important;
+    align-items:center!important;
+    justify-content:flex-start!important;
+    gap:9px!important;
+    width:auto!important;
+    min-width:0!important;
+    margin:0!important;
+    font-size:16px!important;
+    line-height:1.25!important;
+    white-space:nowrap!important;
+  }
+  header.top .brand-icon{
+    flex:0 0 42px!important;
+    width:42px!important;
+    height:42px!important;
+    border-radius:14px!important;
+  }
+  header.top .brand>span:last-child{
+    display:block!important;
+    min-width:0!important;
+    white-space:nowrap!important;
+    font-size:16px!important;
+    letter-spacing:-.3px;
+  }
+  header.top .brand small{
+    display:block!important;
+    max-width:none!important;
+    margin-top:3px!important;
+    font-size:9px!important;
+    line-height:1.35!important;
+    white-space:nowrap!important;
+  }
+  header.top .customer-welcome{
+    display:flex!important;
+    flex-direction:row!important;
+    align-items:center!important;
+    justify-content:flex-end!important;
+    width:auto!important;
+    min-width:0!important;
+    margin:0!important;
+    gap:0!important;
+  }
+  header.top .customer-welcome>span{display:none!important}
+  header.top .customer-welcome>a.account-mini{
+    display:inline-flex!important;
+    width:auto!important;
+    min-width:0!important;
+    min-height:36px!important;
+    margin:0!important;
+    padding:7px 10px!important;
+    gap:5px!important;
+    border-radius:999px!important;
+    font-size:11px!important;
+    white-space:nowrap!important;
+  }
+  header.top .top-inner>.row{
+    display:flex!important;
+    flex-direction:row!important;
+    align-items:center!important;
+    justify-content:flex-end!important;
+    width:auto!important;
+    gap:6px!important;
+    margin:0!important;
+  }
+  header.top .top-inner>.row .header-btn{
+    display:inline-flex!important;
+    width:auto!important;
+    min-height:36px!important;
+    padding:7px 9px!important;
+    border-radius:999px!important;
+    font-size:10px!important;
+    white-space:nowrap!important;
+  }
+}
+@media screen and (max-width:370px){
+  header.top .top-inner,header.top .top-inner:has(.customer-welcome){padding:0 10px!important;gap:5px!important}
+  header.top .brand>span:last-child{font-size:14px!important}
+  header.top .brand small{font-size:8px!important}
+  header.top .customer-welcome>a.account-mini{padding:6px 8px!important;font-size:10px!important}
+  header.top .top-inner>.row{gap:4px!important}
+  header.top .top-inner>.row .header-btn{padding:6px 7px!important;font-size:9px!important}
+}
