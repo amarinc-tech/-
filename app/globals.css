@@ -160,3 +160,64 @@
   .hero { padding-left: 16px; padding-right: 16px; }
   .hero-copy > .row .btn { font-size: 12px; }
 }
+
+
+/* Final mobile header alignment */
+@media screen and (max-width: 600px) {
+  header.top { padding: 18px 0 20px !important; }
+  header.top .top-inner {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    justify-content: stretch !important;
+    align-items: center !important;
+    gap: 16px !important;
+    padding: 0 18px !important;
+  }
+  header.top .top-inner > a.brand {
+    display: flex !important;
+    width: 100% !important;
+    justify-content: flex-start !important;
+    align-items: center !important;
+    gap: 13px !important;
+    margin: 0 !important;
+    font-size: 21px !important;
+    line-height: 1.3 !important;
+  }
+  header.top .brand-icon {
+    flex: 0 0 48px !important;
+    width: 48px !important;
+    height: 48px !important;
+  }
+  header.top .brand small {
+    max-width: 100% !important;
+    margin-top: 3px !important;
+    font-size: 12px !important;
+    line-height: 1.45 !important;
+  }
+  header.top .top-inner > .row,
+  header.top .top-inner > .customer-welcome {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    width: 100% !important;
+    gap: 10px !important;
+    margin: 0 !important;
+    align-items: stretch !important;
+  }
+  header.top .top-inner .header-btn {
+    display: flex !important;
+    width: 100% !important;
+    min-height: 48px !important;
+    padding: 10px 8px !important;
+    justify-content: center !important;
+    align-items: center !important;
+    border-radius: 13px !important;
+    font-size: 14px !important;
+    line-height: 1.3 !important;
+    text-align: center !important;
+  }
+  header.top .customer-welcome > span {
+    grid-column: 1 / -1 !important;
+    justify-content: center !important;
+    font-size: 13px !important;
+  }
+}
