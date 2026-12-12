@@ -8,6 +8,7 @@ type Area={id:number;name_th:string;province_id?:number;amphure_id?:number};
 const STORAGE_KEY='irchad-customer-profile-v1';
 export default function Auth(){
  const router=useRouter();const [mode,setMode]=useState<'login'|'signup'>('signup');
+ useEffect(()=>{if(window.location.pathname==='/login')setMode('login');else if(window.location.pathname==='/register')setMode('signup')},[]);
  const [form,setForm]=useState({email:'',password:'',full_name:'',nickname:'',gender:'',phone:'',facebook_id:'',line_id:'',address:'',province_id:'',amphure_id:'',tambon_id:'',province_name:'',amphure_name:'',tambon_name:'',map_lat:null as number|null,map_lng:null as number|null,note:''});
  const [remember,setRemember]=useState(true);const [provinces,setProvinces]=useState<Area[]>([]);const [amphures,setAmphures]=useState<Area[]>([]);const [tambons,setTambons]=useState<Area[]>([]);
  const [msg,setMsg]=useState('');const [busy,setBusy]=useState(false);
