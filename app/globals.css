@@ -221,3 +221,35 @@
     font-size: 13px !important;
   }
 }
+
+
+/* Balanced signed-in customer header on phones */
+@media screen and (max-width: 600px) {
+  header.top .customer-welcome {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    gap: 14px !important;
+    margin: 0 auto !important;
+  }
+  header.top .customer-welcome > span {
+    display: flex !important;
+    justify-content: center !important;
+    width: 100% !important;
+    text-align: center !important;
+    font-size: 15px !important;
+    line-height: 1.45 !important;
+  }
+  header.top .customer-welcome > a.header-btn {
+    display: flex !important;
+    width: min(100%, 280px) !important;
+    min-height: 52px !important;
+    margin: 0 auto !important;
+    justify-content: center !important;
+    text-align: center !important;
+    border-radius: 15px !important;
+    font-size: 16px !important;
+  }
+}
