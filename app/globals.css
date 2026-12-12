@@ -45,3 +45,118 @@
 
 /* Clear, readable egg size labels */
 .egg-product-title{display:inline-flex;align-items:center;min-height:42px;margin:0 0 12px!important;padding:7px 13px;border-radius:11px;background:#eaf3e9;color:#174d38;font-family:'Prompt','IBM Plex Sans Thai',sans-serif;font-size:19px!important;font-weight:800!important;line-height:1.35;letter-spacing:.2px}.order-product .egg-product-title{font-size:21px!important;margin:0!important}.product-info .egg-product-title{width:100%}@media(max-width:600px){.egg-product-title{font-size:16px!important;min-height:38px;padding:6px 9px}.order-product .egg-product-title{font-size:18px!important}}
+
+
+/* Mobile storefront typography and balanced spacing */
+@media (max-width: 600px) {
+  .top-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: center;
+    gap: 16px;
+    padding-top: 16px;
+    padding-bottom: 16px;
+  }
+  .top-inner > .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    font-size: 20px;
+    line-height: 1.25;
+  }
+  .top-inner > .brand small {
+    display: block;
+    max-width: 230px;
+    margin-top: 4px;
+    font-size: 12px;
+    line-height: 1.45;
+  }
+  .top-inner > .row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    width: 100%;
+  }
+  .top-inner .header-btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 46px;
+    padding: 10px 8px;
+    border-radius: 14px;
+    font-size: 14px;
+    line-height: 1.35;
+    white-space: nowrap;
+  }
+  .page-main {
+    padding-top: 18px;
+    padding-bottom: 30px;
+  }
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+    padding: 25px 20px 20px;
+    margin-bottom: 28px;
+    border-radius: 24px;
+  }
+  .hero .eyebrow {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+  }
+  .hero h1 {
+    max-width: 100%;
+    margin: 10px 0 12px;
+    font-size: clamp(27px, 7.2vw, 32px);
+    line-height: 1.35;
+    letter-spacing: -0.4px;
+  }
+  .hero p {
+    max-width: 100%;
+    margin-bottom: 18px;
+    font-size: 15px;
+    line-height: 1.7;
+  }
+  .hero-copy > .row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+    width: 100%;
+  }
+  .hero-copy > .row .btn {
+    min-height: 50px;
+    padding: 10px 8px;
+    justify-content: center;
+    gap: 7px;
+    font-size: 14px;
+    line-height: 1.35;
+    text-align: center;
+    white-space: normal;
+  }
+  .hero-art {
+    display: block;
+    width: 100%;
+    min-height: 0;
+    height: auto;
+    margin: 0;
+  }
+  .hero-photo {
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    max-height: 390px;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 16px;
+  }
+  .spark-one { top: 10px; right: 12px; }
+  .spark-two { bottom: 10px; left: 12px; }
+  .art-note { right: 10px; bottom: 10px; font-size: 11px; }
+}
+@media (max-width: 380px) {
+  .top-inner > .brand { font-size: 18px; }
+  .top-inner > .brand small { font-size: 11px; }
+  .hero { padding-left: 16px; padding-right: 16px; }
+  .hero-copy > .row .btn { font-size: 12px; }
+}
